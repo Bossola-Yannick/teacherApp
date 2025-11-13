@@ -1,6 +1,6 @@
 package orkblan.teacherCrud.model;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import lombok.Data;
 import jakarta.persistence.*;
 
@@ -19,7 +19,7 @@ public class Teacher {
     @Column(unique = true)
     private String email;
     @OneToMany(targetEntity = ClassRoom.class, mappedBy = "teacher")
-//    @JsonManagedReference
+
     private List<ClassRoom> classRoom;
 
 }

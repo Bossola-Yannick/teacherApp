@@ -44,7 +44,4 @@ public class TeacherController {
     public Teacher updateTeacherById(@RequestParam(name = "id")Integer id , @RequestBody Teacher teacher){
         return teacherService.updateTeacherById(teacher, id);
     };
-
-
-
 }

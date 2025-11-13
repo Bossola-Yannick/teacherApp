@@ -1,8 +1,7 @@
 package orkblan.teacherCrud.service;
 
-import org.antlr.v4.runtime.misc.NotNull;
+
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestParam;
 import orkblan.teacherCrud.dto.ClassRoomDTO;
 import orkblan.teacherCrud.dto.TeacherDTO;
 import orkblan.teacherCrud.model.ClassRoom;
@@ -25,8 +24,9 @@ public class ClassRoomService {
         this.teacherRepository = teacherRepository;
     }
 
-    public ClassRoom findClassRoomNumberById(Integer id) {
-        return classRoomRepository.findById(id).orElseThrow(()->new RuntimeException("ClassRoon not found"));
+    public ClassRoomDTO findClassRoomNumberById(Integer id) {
+        ClassRoom classRoom = classRoomRepository.findById(id).orElseThrow(()->new RuntimeException("ClassRoon not found"));
+        return toDto(classRoom);
     }
 
     public ClassRoom createClassRoom(ClassRoom classRoom){
@@ -48,7 +48,7 @@ public class ClassRoomService {
             newClassroom.setTeacher(upClassRoom.getTeacher());
             return classRoomRepository.save(newClassroom);
         };
-        return newClassroom;
+        return classRoomRepository.findById(id).orElseThrow(()->new IllegalArgumentException("Invalid ClassRoom Id : " + id));
     }
 
     public List<ClassRoomDTO> findAllClassRoomNumber(){

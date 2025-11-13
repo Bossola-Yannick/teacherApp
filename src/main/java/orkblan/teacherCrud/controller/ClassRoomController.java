@@ -22,7 +22,7 @@ public class ClassRoomController {
         return classRoomService.createClassRoom(classRoom);
     }
     @GetMapping
-    public ClassRoom getClassRoomById(@RequestParam(name = "id") int id){
+    public ClassRoomDTO getClassRoomById(@RequestParam(name = "id") int id){
         return classRoomService.findClassRoomNumberById(id);
     };
 
